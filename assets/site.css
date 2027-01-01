@@ -55,28 +55,37 @@ body{font:400 1.0625rem/1.6 "Open Sans",Arial,sans-serif;color:#fff;background:v
 }
 @media (max-aspect-ratio:1/1) and (min-width:600px),(max-aspect-ratio:1/1) and (min-resolution:2.5dppx){.sahne{background-image:linear-gradient(180deg,rgba(4,19,63,.5),rgba(4,19,63,0) 34%,rgba(4,19,63,0) 62%,rgba(4,19,63,.72)),url(/assets/arka-1152.webp)}}
 
-/* ── firma listesi (ilk firma eklenince görünür) ── */
+/* ── ana sayfa altı: açılan sayfaların listesi (ilk sayfa açılınca görünür) ── */
 .firmalar{background:#fff;color:#101a33;padding:clamp(36px,6vw,64px) clamp(18px,5vw,40px) clamp(44px,7vw,80px)}
 .firmalar>*{max-width:900px;margin-inline:auto}
 .firmalar h2{font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.2;font-weight:800;letter-spacing:-.02em}
-.firmalar h3{margin-top:32px;padding-bottom:6px;font-size:1.15rem;color:#1d4fb8;border-bottom:2px solid var(--sari)}
-.firmalar a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;padding:14px 2px;border-bottom:1px solid #dfe4ee;text-decoration:none}
-.firmalar a:hover b{text-decoration:underline;text-underline-offset:4px}.firmalar span{color:#50597a}
+.firmalar h3{margin-top:30px;padding-bottom:6px;font-size:1.15rem;border-bottom:2px solid var(--sari)}
+.firmalar ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));column-gap:28px}
+.firmalar a,.dig a{display:block;padding:11px 0;color:#1d4fb8;font-weight:600;text-decoration:none}.firmalar a:hover,.dig a:hover{text-decoration:underline;text-underline-offset:4px}
 
-/* ── firma sayfası ve 404 ── */
+/* ── numara sayfası ve 404 ── */
 .ic{min-height:100vh;display:flex;flex-direction:column}
-.ust{padding:22px 18px;text-align:center}.ust a{display:inline-block;font-size:2rem;text-decoration:none;padding:4px}
-.kart{width:min(100% - 28px,720px);margin:6px auto 0;background:#fff;color:#101a33;border-radius:18px;padding:clamp(24px,5vw,44px)}
-.kart h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.18;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-.ne{margin-top:6px;color:#50597a;font-size:1.12rem}
-.kart img{width:auto;max-width:100%;height:auto;max-height:420px;margin-top:24px;border-radius:12px}
-.kart p:not(.ne){margin-top:20px;max-width:65ch}
-.dgler{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.dg{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;font-size:1.1rem;text-decoration:none}
-.dg svg{width:22px;flex:none}.sari{background:var(--sari);color:var(--lac)}.yesil{background:var(--yesil);color:#fff}.dg:hover{filter:brightness(1.07)}
-dl{margin-top:28px;border-top:1px solid #dfe4ee}dl div{display:grid;grid-template-columns:150px 1fr;gap:4px 20px;padding:14px 0;border-bottom:1px solid #dfe4ee}
-dt{font-weight:700}dd{overflow-wrap:anywhere}dd a,.duz a{color:#1d4fb8;text-underline-offset:3px}
-.alt{margin-top:auto;padding:34px 18px 30px;text-align:center;font-style:italic}
+.ust{padding:20px 18px 6px;text-align:center}.ust a{display:inline-block;font-size:1.7rem;text-decoration:none;padding:6px}
+.bas{display:grid;justify-items:center;text-align:center;padding:clamp(18px,4vw,34px) 16px 30px}
+.bas h1{font-size:clamp(1.95rem,7vw,3.3rem);line-height:1.12;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.ad{margin-top:14px;font-size:clamp(1.15rem,3.4vw,1.4rem);font-weight:700;color:var(--sari)}.nt{margin-top:2px}
+.nu{display:flex;align-items:center;gap:14px;width:min(100%,560px);margin-top:20px;padding:8px 22px 8px 8px;background:#04133f;border:4px solid var(--sari);border-radius:99px;box-shadow:0 0 22px rgba(251,214,63,.35);text-decoration:none}
+.nu i{flex:none;width:clamp(56px,15vw,80px);aspect-ratio:1;border-radius:50%;background:var(--sari);color:var(--lac);display:grid;place-items:center}.nu svg{width:60%}
+.nu span{flex:1;font-style:italic;font-weight:800;font-stretch:80%;font-size:clamp(1.9rem,9.6vw,3.7rem);line-height:1;white-space:nowrap}
+.nu:hover{background:#0a2468}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin-top:14px;padding:0 26px;border-radius:99px;background:var(--yesil);color:#fff;font-weight:700;text-decoration:none}.wa svg{width:22px}.wa:hover{filter:brightness(1.12)}
+.kart{width:min(100% - 28px,720px);margin:0 auto;background:#fff;color:#101a33;border-radius:18px;padding:clamp(22px,5vw,40px)}
+.kart h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.18;font-weight:800;letter-spacing:-.02em}
+.kart h2{font-size:1.35rem;line-height:1.3;font-weight:800;letter-spacing:-.01em}.kart h3{margin-top:18px;font-size:1.0625rem}
+.kart p{margin-top:10px;max-width:65ch}.kart h3+p{margin-top:2px}.kart>*+*{margin-top:30px}
+.tl{display:flex;flex-wrap:wrap;gap:10px}.tl a{display:inline-flex;align-items:center;gap:10px;min-height:52px;margin:0;padding:0 22px;border-radius:99px;font-weight:800;font-size:1.15rem;text-decoration:none}.tl a:first-child{background:var(--sari);color:var(--lac)}.tl svg{width:22px}
+.tl+dl{margin-top:18px}
+.dig{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));column-gap:24px;margin-top:6px}
+.dgler{margin-top:24px}.dg{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none}.sari{background:var(--sari);color:var(--lac)}
+dl div{display:grid;grid-template-columns:150px 1fr;gap:2px 20px;padding:13px 0;border-bottom:1px solid #dfe4ee}dl div:first-child{padding-top:0}
+dt{font-weight:700}dd{overflow-wrap:anywhere}dd a{color:#1d4fb8;text-underline-offset:3px}
+.kyt{padding:28px 18px 0;text-align:center}.kyt a{display:inline-block;padding:8px;font-weight:600;text-underline-offset:5px}
+.alt{margin-top:auto;padding:26px 18px 30px;text-align:center;font-style:italic}
 .w4{display:inline-block;font-weight:700;font-size:1.2rem;text-decoration:none;padding:4px 8px}.w4 i{color:var(--mavi)}.w4-a{display:block;font-weight:600;font-size:.95rem}
-@media (max-width:520px){.dg{width:100%}dl div{grid-template-columns:1fr}}
+@media (max-width:520px){dl div{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
