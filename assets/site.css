@@ -1,0 +1,82 @@
+@font-face{font-family:"Open Sans";src:url(/assets/yazi-egik.woff2) format("woff2");font-style:italic;font-weight:600 800;font-stretch:75% 100%;font-display:block}
+@font-face{font-family:"Open Sans";src:url(/assets/yazi.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--lac:#04133f;--lac2:#0a2468;--sari:#fbd63f;--mavi:#4a95f5;--yesil:#1c7f46}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--lac)}
+body,h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}img,svg{display:block}a{color:inherit}
+body{font:400 1.0625rem/1.6 "Open Sans",Arial,sans-serif;color:#fff;background:var(--lac)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.lg{font-style:italic;font-weight:800;font-stretch:88%;letter-spacing:-.02em;white-space:nowrap;line-height:1}
+.lg b{display:inline-block;font-weight:800;color:var(--lac);background:var(--sari);padding:.06em .2em .12em .16em;border-radius:.16em;transform:skewX(-8deg)}
+
+/* ── ana sayfa, yatay ekran: afişin kendisi. Yazılar afişte olduğu için bağlantılar saydam durur. ── */
+.sahne{position:relative;height:100vh;height:100svh;min-height:300px;overflow:hidden;display:grid;place-items:center}
+.afis{position:relative;width:min(100vw,calc(100vh*2444/1358));width:min(100vw,calc(100svh*2444/1358));aspect-ratio:2444/1358}
+.afis::before{content:"";position:absolute;inset:-45%;background:url(/assets/kenar.webp) 50%/100% 100%}
+.yatay img{position:relative;width:100%;height:auto}
+@media (min-aspect-ratio:1001/1000){
+.d,.isin,.ucak{display:none}
+.afis h1,.imza span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.afis a{position:absolute;color:transparent;font-size:1px;line-height:1;overflow:hidden;border-radius:1.4vmin;transition:background-color .2s}
+.afis a *{opacity:0}
+.afis a:hover{background:rgba(255,255,255,.12)}
+.afis .kayit{left:60.4%;top:55%;width:36.6%;height:25.2%;transform:rotate(-3.2deg)}
+.afis .no{left:2.9%;top:79%;width:58.9%;height:19.4%;border-radius:99px}
+.afis .imza a{left:65.4%;top:84%;width:32.4%;height:13%}
+}
+
+/* ── ana sayfa, dik ekran: aynı öğeler alt alta. --b: afişin ölçü birimi (ekrana sığan genişliğin yüzde biri) ── */
+@media (max-aspect-ratio:1/1){
+.yatay,.afis::before{display:none}
+.sahne{--b:min(1vw,.6svh);min-height:440px;background:linear-gradient(180deg,rgba(4,19,63,.5),rgba(4,19,63,0) 34%,rgba(4,19,63,0) 62%,rgba(4,19,63,.72)),url(/assets/arka-720.webp) 50% 100%/cover}
+.afis{width:calc(var(--b)*100);height:100%;aspect-ratio:auto;display:grid;grid-template:auto auto 1fr auto auto/minmax(0,1fr);justify-items:center;align-content:space-between;padding:calc(var(--b)*7) 0 calc(var(--b)*5)}
+.afis h1{position:relative;z-index:2;font-size:calc(var(--b)*12.6);text-align:center}
+.lg-s{position:relative;display:inline-block;margin-left:.42em}
+.isin{position:absolute;right:calc(100% + .02em);top:-.34em;width:.46em}
+.sl{display:flex;align-items:center;justify-content:center;gap:.5em;margin-top:.7em;font-size:.44em;font-weight:700;font-style:italic;font-stretch:92%;line-height:1.2;white-space:nowrap}
+.sl i{color:var(--sari);margin-left:-.25em}
+.sl::before,.sl::after{content:"";width:1.7em;height:2px;border-radius:2px;background:#fff}
+.harita{width:calc(var(--b)*100);max-width:none;height:auto;margin-top:calc(var(--b)*3)}
+.telefon{grid-row:3/5;grid-column:1;align-self:end;justify-self:start;width:calc(var(--b)*43);height:auto;margin:0 0 calc(var(--b)*9) calc(var(--b)*3)}
+.kayit{grid-row:3;grid-column:1;align-self:end;justify-self:end;position:relative;z-index:2;margin:0 calc(var(--b)*3) calc(var(--b)*7) 0;width:calc(var(--b)*59);font-style:italic;font-weight:800;font-stretch:80%;line-height:1.1;white-space:nowrap;text-decoration:none;transform:rotate(-3.2deg)}
+.kayit span{display:flex;align-items:center;justify-content:center;position:relative}
+.kayit span:first-child{z-index:1;font-size:calc(var(--b)*5.7);height:calc(var(--b)*12.5);color:#05070f;background:var(--sari);border-radius:calc(var(--b)*2.6);transform:skewX(-8deg)}
+.kayit span:last-child{gap:.5em;margin:calc(var(--b)*-2) calc(var(--b)*-.6) 0 calc(var(--b)*1);font-size:calc(var(--b)*7.2);height:calc(var(--b)*16.5);padding-top:calc(var(--b)*1.6);background:#05154a;border:solid var(--sari);border-width:0 calc(var(--b)*.9) calc(var(--b)*.9) 0;border-radius:calc(var(--b)*2.6);transform:skewX(-8deg)}
+.ucak{width:1.15em;height:auto}
+.no{grid-row:4;grid-column:1;position:relative;z-index:3;display:flex;align-items:center;gap:calc(var(--b)*3);width:calc(var(--b)*94);height:calc(var(--b)*18);padding:0 calc(var(--b)*2);background:#04133f;border:calc(var(--b)*.9) solid var(--sari);border-radius:99px;box-shadow:0 0 calc(var(--b)*4) rgba(251,214,63,.4);text-decoration:none}
+.no i{flex:none;width:calc(var(--b)*13);height:calc(var(--b)*13);border-radius:50%;background:var(--sari);color:#04133f;display:grid;place-items:center}
+.no svg{width:62%}
+.no span{flex:1;text-align:center;font-style:italic;font-weight:800;font-stretch:80%;font-size:calc(var(--b)*11.6);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.imza{grid-row:5;text-align:center;font-style:italic;font-weight:700;line-height:1.2;margin-top:calc(var(--b)*4)}
+.imza a{display:block;font-size:calc(var(--b)*6);text-decoration:none;padding:calc(var(--b)*1) calc(var(--b)*3)}
+.imza i{color:var(--mavi)}
+.imza span{display:flex;align-items:center;justify-content:center;gap:.7em;font-size:calc(var(--b)*3.9);font-weight:600}
+.imza span::before,.imza span::after{content:"";width:2.4em;height:1.5px;background:#fff}
+}
+@media (max-aspect-ratio:1/1) and (min-width:600px),(max-aspect-ratio:1/1) and (min-resolution:2.5dppx){.sahne{background-image:linear-gradient(180deg,rgba(4,19,63,.5),rgba(4,19,63,0) 34%,rgba(4,19,63,0) 62%,rgba(4,19,63,.72)),url(/assets/arka-1152.webp)}}
+
+/* ── firma listesi (ilk firma eklenince görünür) ── */
+.firmalar{background:#fff;color:#101a33;padding:clamp(36px,6vw,64px) clamp(18px,5vw,40px) clamp(44px,7vw,80px)}
+.firmalar>*{max-width:900px;margin-inline:auto}
+.firmalar h2{font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.firmalar h3{margin-top:32px;padding-bottom:6px;font-size:1.15rem;color:#1d4fb8;border-bottom:2px solid var(--sari)}
+.firmalar a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;padding:14px 2px;border-bottom:1px solid #dfe4ee;text-decoration:none}
+.firmalar a:hover b{text-decoration:underline;text-underline-offset:4px}.firmalar span{color:#50597a}
+
+/* ── firma sayfası ve 404 ── */
+.ic{min-height:100vh;display:flex;flex-direction:column}
+.ust{padding:22px 18px;text-align:center}.ust a{display:inline-block;font-size:2rem;text-decoration:none;padding:4px}
+.kart{width:min(100% - 28px,720px);margin:6px auto 0;background:#fff;color:#101a33;border-radius:18px;padding:clamp(24px,5vw,44px)}
+.kart h1{font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.18;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.ne{margin-top:6px;color:#50597a;font-size:1.12rem}
+.kart img{width:auto;max-width:100%;height:auto;max-height:420px;margin-top:24px;border-radius:12px}
+.kart p:not(.ne){margin-top:20px;max-width:65ch}
+.dgler{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.dg{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;font-size:1.1rem;text-decoration:none}
+.dg svg{width:22px;flex:none}.sari{background:var(--sari);color:var(--lac)}.yesil{background:var(--yesil);color:#fff}.dg:hover{filter:brightness(1.07)}
+dl{margin-top:28px;border-top:1px solid #dfe4ee}dl div{display:grid;grid-template-columns:150px 1fr;gap:4px 20px;padding:14px 0;border-bottom:1px solid #dfe4ee}
+dt{font-weight:700}dd{overflow-wrap:anywhere}dd a,.duz a{color:#1d4fb8;text-underline-offset:3px}
+.alt{margin-top:auto;padding:34px 18px 30px;text-align:center;font-style:italic}
+.w4{display:inline-block;font-weight:700;font-size:1.2rem;text-decoration:none;padding:4px 8px}.w4 i{color:var(--mavi)}.w4-a{display:block;font-weight:600;font-size:.95rem}
+@media (max-width:520px){.dg{width:100%}dl div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
