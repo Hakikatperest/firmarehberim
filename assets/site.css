@@ -39,7 +39,7 @@ body{font:400 1.0625rem/1.6 "Open Sans",Arial,sans-serif;color:#fff;background:v
 .sl{display:flex;align-items:center;justify-content:center;gap:.5em;margin-top:.7em;font-size:.44em;font-weight:700;font-style:italic;font-stretch:92%;line-height:1.2;white-space:nowrap}
 .sl i{color:var(--sari);margin-left:-.25em}
 .sl::before,.sl::after{content:"";width:1.7em;height:2px;border-radius:2px;background:#fff}
-.harita{width:calc(var(--b)*100);max-width:none;height:auto;margin-top:calc(var(--b)*3)}
+.harita{width:calc(var(--b)*100);max-width:none;height:auto;margin:calc(var(--b)*3) 0 calc(var(--b)*-2)}
 .telefon{grid-row:3/5;grid-column:1;align-self:end;justify-self:start;width:calc(var(--b)*43);height:auto;margin:0 0 calc(var(--b)*9) calc(var(--b)*3)}
 .kayit{grid-row:3;grid-column:1;align-self:end;justify-self:end;position:relative;z-index:2;margin:0 calc(var(--b)*3) calc(var(--b)*7) 0;width:calc(var(--b)*59);font-style:italic;font-weight:800;font-stretch:80%;line-height:1.1;white-space:nowrap;text-decoration:none;transform:rotate(-3.2deg)}
 .kayit span{display:flex;align-items:center;justify-content:center;position:relative}
